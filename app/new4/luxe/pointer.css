@@ -1,0 +1,30 @@
+/* The lime cursor from the front page (app/(home)/PointerCursor.tsx) for /new4, which does not load app/(home)/styles.css.
+   Copied from that file's pointer block; the inner icons get explicit sizes because the site's Tailwind does not reach this page. */
+.t2-pointer-effects { --lime-600: #b0fc38; --lime: #b0fc38; --mark-bg: #0b0914; --mark-ink: #ffffff; --ease: cubic-bezier(0.22, 1, 0.36, 1); }
+.pointer-layer { display: none; position: fixed; inset: 0; z-index: 100000; pointer-events: none; margin: 0; padding: 0; border: 0; background: none; width: auto; height: auto; overflow: visible; }
+.pointer-pos { position: fixed; top: 0; left: 0; width: 0; height: 0; will-change: transform; }
+.pointer-center { position: absolute; left: 0; top: 0; width: 3.75rem; height: 3.75rem; margin: -1.875rem 0 0 -1.875rem; }
+.pointer-vis { width: 100%; height: 100%; opacity: 0; transform: rotate(180deg) scale(5) translate(10%, 10%); transform-origin: 66% 66%; transition: transform .5s var(--ease), opacity .3s ease; }
+.pointer-vis[data-visible="true"] { opacity: 1; transform: none; }
+.pointer-clip { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+.pointer-glyph { position: relative; z-index: 1; transform-origin: 66% 66%; transition: transform .3s var(--ease); }
+.pointer-glyph svg { display: block; }
+.pointer-glyph path { fill: var(--lime-600); }
+.pointer-icon { position: absolute; inset: 0; z-index: 2; opacity: 0; display: flex; align-items: center; justify-content: center; transition: opacity .25s ease, transform .25s var(--ease); color: var(--lime-600); }
+.pointer-icon svg { filter: drop-shadow(1px 0 0 #000) drop-shadow(-1px 0 0 #000) drop-shadow(0 1px 0 #000) drop-shadow(0 -1px 0 #000); }
+.pointer-hex svg { width: 1rem; height: 1rem; }
+.pointer-caret svg { width: 1rem; height: 1.25rem; }
+.pointer-clip[data-surface="lime"] .pointer-icon { color: var(--mark-bg); }
+@media (pointer: fine) {
+  html.has-pointer-cursor, html.has-pointer-cursor * { cursor: none !important; }
+  html.has-pointer-cursor .pointer-layer { display: block; }
+  .pointer-clip[data-expanded="true"] .pointer-glyph { opacity: 0; transform: scale(.4); }
+  .pointer-clip[data-expanded="true"] .pointer-icon { transform: scale(1.15); }
+  .pointer-clip[data-expanded="true"][data-press="true"] .pointer-icon { transform: scale(.85); }
+  .pointer-clip[data-expanded="true"][data-mode="link"] .pointer-hex { opacity: 1; }
+  .pointer-clip[data-expanded="true"][data-mode="text"] .pointer-caret { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pointer-vis { transform: none; transition: opacity .2s ease; }
+  .pointer-glyph { transition: none; }
+}

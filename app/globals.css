@@ -1,0 +1,111 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Every rounded corner on the site is a squircle: the curve eases into the straight edge, where a plain radius meets it
+   abruptly. Shapes meant to be round (dots, circles, pills) say corner-shape: round beside their radius. Browsers that do not
+   know corner-shape yet draw the ordinary radius. */
+*,
+*::before,
+*::after {
+  corner-shape: squircle;
+}
+.rounded-full {
+  corner-shape: round;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #fff;
+  overflow-x: clip;
+  overscroll-behavior-x: auto;
+  overscroll-behavior-y: none;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  cursor: url("/tenzo/cursor-arrow.svg") 6 2, default;
+}
+
+html.tenzo-hero-lock,
+html.tenzo-hero-lock body {
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+}
+
+a,
+button,
+[role="button"],
+label,
+select,
+summary,
+input[type="submit"],
+input[type="button"] {
+  cursor: url("/tenzo/cursor-arrow.svg") 6 2, default;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+html.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+html.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+}
+
+html.splat-look,
+html.splat-look * {
+  cursor: none !important;
+}
+
+html.splat-look [data-splat-ui],
+html.splat-look [data-splat-ui] * {
+  cursor: pointer !important;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin: 0;
+  padding: 0;
+}
+
+/* Touch controls react immediately; page copy remains selectable. */
+html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+button, a, summary, [role="button"] { touch-action: manipulation; }
+button, [role="button"] { user-select: none; -webkit-user-select: none; }
+@media (pointer: coarse) {
+ input, textarea, select { font-size: max(16px, 1em); }
+}
+
+/* Match Tailwind's important utility layer so inherited form shorthands
+   cannot shrink focused controls below iOS Safari's zoom threshold. */
+@layer utilities {
+ @media (pointer: coarse) {
+  .t2 input, .t2 textarea, .t2 select { font-size: 16px !important; }
+ }
+}

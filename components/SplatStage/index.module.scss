@@ -1,0 +1,912 @@
+.cell {
+  /* Fixed control size in every view */
+  --controls-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  container-type: size;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  overflow: hidden;
+  background: #0b1012;
+  pointer-events: auto;
+}
+
+.cellFill {
+  border-radius: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 100svh;
+}
+
+.cellFill .viewport {
+  height: 100%;
+  min-height: 100svh;
+}
+
+.viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+  background: #0b1012;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  opacity: 1;
+  filter: blur(0);
+  transition:
+    opacity 220ms cubic-bezier(0.23, 1, 0.32, 1),
+    filter 220ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.sceneHandoff {
+  opacity: 0;
+  filter: blur(2px);
+  transition: none;
+}
+
+.sceneVeiled {
+  /* Dark fill so filter-blur edges vignette to black, not the page mist. */
+  background: #0b1012;
+  filter: blur(20px);
+  transform: translateZ(0);
+  pointer-events: none;
+}
+
+.scenePaused {
+  /* filter on the iframe parent. backdrop-filter misses a WebGL canvas. */
+  filter: blur(8px) brightness(0.9);
+  transform: translateZ(0);
+}
+
+@media (orientation: landscape) {
+  .cell:not(.cellFull) {
+    --controls-bottom: max(0.85rem, env(safe-area-inset-bottom));
+  }
+}
+
+.cellDocked {
+  pointer-events: auto;
+  background: transparent;
+}
+
+.cellDocked .viewport {
+  background: transparent;
+}
+
+.cellDocked:has(.sceneVeiled),
+.cellDocked:has(.sceneVeiled) .viewport {
+  background: #0b1012;
+}
+
+.cellFull {
+  /* Cover the screen while <html> is in browser fullscreen. 100dvh is the
+     layout viewport under the mobile toolbar, so Chrome keeps that toolbar
+     in landscape. Stay in-tree - portaling reloads the iframe. */
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  border-radius: 0;
+  overflow: hidden;
+  background: #0b1012;
+}
+
+:global(html:fullscreen),
+:global(html:-webkit-full-screen) {
+  background: #0b1012;
+}
+
+/* Browser top layer (video-style). 100% fills the screen, not 100dvh. */
+.cell:fullscreen,
+.cell:-webkit-full-screen {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  border-radius: 0;
+  overflow: hidden;
+  background: #0b1012;
+}
+
+.cellFull .viewport,
+.cellFull .scene,
+.cell:fullscreen .viewport,
+.cell:fullscreen .scene,
+.cell:-webkit-full-screen .viewport,
+.cell:-webkit-full-screen .scene {
+  border-radius: 0;
+}
+
+.cellFull .viewport {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  aspect-ratio: auto;
+}
+
+.cell:fullscreen .viewport,
+.cell:-webkit-full-screen .viewport {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  aspect-ratio: auto;
+}
+
+/* Holds layout space while .cellFull is position:fixed (iframe stays mounted). */
+.fullPlaceholder {
+  width: 100%;
+  height: 100%;
+  background: #0b1012;
+}
+
+.frame {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #0b1012;
+  opacity: 0;
+  transition: opacity 280ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.frameReady {
+  opacity: 1;
+}
+
+/* Cover until firstFrame. Crossfade off - don't pop the canvas in. */
+.cover {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  background: #0b1012;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 640ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.coverLight {
+  background: #fff;
+}
+
+.coverLight .loadTrack {
+  background: rgb(24 32 34 / 0.12);
+}
+
+.coverLight .loadFill {
+  background: #182022;
+}
+
+.coverLight .loadPct {
+  color: #182022;
+}
+
+.coverOut {
+  opacity: 0;
+}
+
+.coverClear {
+  background: transparent;
+
+  .loadPct {
+    text-shadow: 0 1px 10px rgb(0 0 0 / 0.7);
+  }
+}
+
+.load {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.7rem;
+  width: min(16rem, 72%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.loadPct {
+  margin: 0;
+  color: #f4ede0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.16em;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.loadTrack {
+  height: 3px;
+  overflow: hidden;
+  border-radius: 999px; corner-shape: round;
+  background: rgb(255 255 255 / 0.16);
+}
+
+.loadFill {
+  height: 100%;
+  border-radius: inherit;
+  background: #f4ede0;
+  transition: width 160ms linear;
+}
+
+.loadError {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  width: min(18rem, 80%);
+  margin: 0;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  text-align: center;
+}
+
+.loadErrorText {
+  margin: 0;
+  color: #f4ede0;
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.coverLight .loadErrorText {
+  color: #182022;
+}
+
+.loadRetry {
+  margin: 0;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid rgb(244 237 224 / 0.55);
+  border-radius: 999px; corner-shape: round;
+  background: transparent;
+  color: #f4ede0;
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.coverLight .loadRetry {
+  border-color: rgb(24 32 34 / 0.35);
+  color: #182022;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cover,
+  .frame,
+  .scene {
+    filter: none;
+    transition: opacity 160ms ease;
+  }
+
+  .sceneHandoff {
+    filter: none;
+  }
+}
+
+.shield {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: transparent;
+  touch-action: pan-y;
+}
+
+/* Click-to-look gate sits on the splat frame only - not the page. */
+.lookCapture {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  container-type: inline-size;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: inherit;
+  background: transparent;
+  touch-action: pan-y;
+  cursor: none;
+  transform: translateZ(0);
+}
+
+.lookIdle {
+  pointer-events: none;
+}
+
+.lookFree {
+  cursor: unset;
+}
+
+.lookCapture.lookPlacing {
+  cursor: crosshair;
+}
+
+.lookLocked {
+  cursor: none;
+}
+
+.lookUnlocked {
+  cursor: unset;
+}
+
+.lookLocked::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  border: 0;
+  border-radius: 50%; corner-shape: round;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.45);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.lookLockedMeasure::after {
+  background: #22c55e;
+}
+
+.lookNoCrosshair.lookPlacing {
+  cursor: default;
+}
+
+.lookNoCrosshair::after {
+  content: none;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  pointer-events: auto;
+  border-radius: inherit;
+  background: rgb(8 10 12 / 0.2);
+}
+
+.overlayStart {
+  padding: 0;
+  background:
+    radial-gradient(
+      ellipse 58% 48% at 50% 48%,
+      rgb(8 10 12 / 0.18) 0%,
+      rgb(8 10 12 / 0.5) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgb(8 10 12 / 0.38) 0%,
+      rgb(8 10 12 / 0.08) 36%,
+      rgb(8 10 12 / 0.08) 64%,
+      rgb(8 10 12 / 0.42) 100%
+    );
+}
+
+.noteCard {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  width: min(22rem, 100%);
+  padding: 1rem 1.05rem;
+  border: 1px solid #c4a574;
+  border-radius: 14px;
+  background: rgb(20 23 28 / 92%);
+  color: #f4ede0;
+  box-shadow: 0 18px 48px rgb(0 0 0 / 0.32);
+  transform: scale(1);
+  opacity: 1;
+  transition:
+    transform 200ms cubic-bezier(0.23, 1, 0.32, 1),
+    opacity 200ms cubic-bezier(0.23, 1, 0.32, 1);
+
+  @starting-style {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlayStart {
+    animation: none;
+  }
+
+  .sceneVeiled {
+    filter: blur(8px);
+  }
+
+  .noteCard {
+    transition: opacity 160ms ease;
+    transform: none;
+
+    @starting-style {
+      opacity: 0;
+      transform: none;
+    }
+  }
+}
+
+.notePhoto {
+  display: block;
+  width: 100%;
+  max-height: 12rem;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.noteBody {
+  margin: 0;
+  font: 550 1rem/1.4 system-ui, sans-serif;
+  white-space: pre-wrap;
+}
+
+.noteText {
+  width: 100%;
+  min-height: 5.5rem;
+  margin: 0;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  border-radius: 8px;
+  background: rgb(0 0 0 / 0.28);
+  color: inherit;
+  font: 500 0.95rem/1.35 system-ui, sans-serif;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.noteTools {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.notePhotoBtn {
+  flex: 1 1 auto;
+  height: 2rem;
+  padding: 0 0.7rem;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  border-radius: 8px;
+  background: rgb(255 255 255 / 0.1);
+  color: inherit;
+  font: 600 0.8rem/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.noteDelete {
+  flex: 0 0 auto;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: rgb(255 255 255 / 0.1);
+  color: inherit;
+  font: 700 1.1rem/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.touchLook {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  background: transparent;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+@keyframes lookStartShimmer {
+  from {
+    background-position: 120% 0;
+  }
+
+  to {
+    background-position: -20% 0;
+  }
+}
+
+.shieldHint,
+.fullscreen {
+  appearance: none;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0.5rem 1.15rem;
+  border: 1px solid rgb(255 255 255 / 0.55);
+  border-radius: var(--media-radius, 16px);
+  background: rgb(255 255 255 / 0.42);
+  color: var(--ink, #182022);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  text-align: center;
+  white-space: nowrap;
+  line-height: 1;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.28) inset,
+    0 10px 28px rgb(6 122 74 / 0.16) inset,
+    0 18px 40px rgb(6 122 74 / 0.12);
+
+  &::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(
+      115deg,
+      transparent 0%,
+      transparent 42%,
+      rgb(255 255 255 / 0.5) 50%,
+      transparent 58%,
+      transparent 100%
+    );
+    background-size: 240% 100%;
+    background-position: 120% 0;
+    mix-blend-mode: overlay;
+    opacity: 0.7;
+    animation: lookStartShimmer 8s linear infinite;
+  }
+
+  > * {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+.fullscreen:has(.fKey) {
+  padding: clamp(0.28rem, 1.2cqmin, 0.4rem) clamp(0.62rem, 2.6cqmin, 0.95rem)
+    clamp(0.28rem, 1.2cqmin, 0.4rem) clamp(0.28rem, 1cqmin, 0.4rem);
+}
+
+.fKey {
+  display: block;
+  width: 1.85em;
+  height: 1.85em;
+  min-width: 1.85em;
+  min-height: 1.85em;
+  object-fit: contain;
+  flex: 0 0 1.85em;
+}
+
+/* ESC PNG has more empty canvas than F - zoom the cap to the same size. */
+.escKey {
+  object-fit: cover;
+  transform: scale(1.32);
+}
+
+.exitSlash {
+  display: block;
+  font-size: 1.7em;
+  font-weight: 700;
+  line-height: 0.8;
+  transform: scaleY(1.25);
+}
+
+.fullscreen {
+  position: absolute;
+  top: auto;
+  left: auto;
+  right: max(0.55rem, env(safe-area-inset-right));
+  bottom: var(--controls-bottom);
+  z-index: 4;
+  gap: clamp(0.35rem, 1.4cqmin, 0.55rem);
+  padding: clamp(0.32rem, 1.4cqmin, 0.45rem) clamp(0.62rem, 2.8cqmin, 0.95rem);
+  font-size: clamp(0.72rem, 2.8cqmin, 0.9rem);
+  cursor: inherit;
+  pointer-events: auto;
+  border-color: transparent;
+  background: var(--sky, #f5faf8);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: 0 10px 28px rgb(24 32 34 / 0.14);
+  transition:
+    transform 150ms cubic-bezier(0.23, 1, 0.32, 1),
+    background-color 200ms cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 200ms cubic-bezier(0.23, 1, 0.32, 1);
+
+  &::after {
+    display: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover:not(:active) {
+      transform: scale(1.02);
+      background: var(--sky, #f5faf8);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      box-shadow: 0 12px 32px rgb(24 32 34 / 0.18);
+    }
+  }
+
+  &:active {
+    transform: scale(0.97);
+    background: var(--mist, #eef5f2);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &:hover:not(:active),
+    &:active {
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    background: var(--sky, #f5faf8);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* Keep exit clear of the host touch stick (bottom-left). */
+.cellTouch .fullscreen {
+  right: max(0.55rem, env(safe-area-inset-right));
+  left: auto;
+}
+
+.cellFull .fullscreen {
+  bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.cornerSlot {
+  position: absolute;
+  z-index: 6;
+  right: 1.75rem;
+  bottom: max(1.75rem, env(safe-area-inset-bottom));
+  pointer-events: none;
+}
+
+.moveCluster {
+  position: absolute;
+  left: max(0.75rem, env(safe-area-inset-left));
+  bottom: max(0.75rem, env(safe-area-inset-bottom));
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  pointer-events: none;
+}
+
+.cellFull .moveCluster {
+  z-index: 201;
+}
+
+.moveMeasure {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  margin: 0;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 0.4);
+  border-radius: 0.7rem;
+  background: rgb(18 24 26 / 0.5);
+  color: #fff;
+  font: 600 0.95rem/1 system-ui, sans-serif;
+  letter-spacing: 0.02em;
+  pointer-events: auto;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.moveMeasureOn {
+  background: #fff;
+  color: #12181a;
+  border-color: #fff;
+}
+
+.moveStick {
+  appearance: none;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: clamp(3.75rem, 18cqmin, 5.25rem);
+  height: clamp(3.75rem, 18cqmin, 5.25rem);
+  margin: 0;
+  padding: 0;
+  border: 2px solid rgb(255 255 255 / 0.35);
+  border-radius: 50%; corner-shape: round;
+  background: rgb(18 24 26 / 0.28);
+  box-shadow: 0 8px 24px rgb(18 24 26 / 0.18);
+  touch-action: none;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.moveHint {
+  color: #fff;
+  font: 700 0.75rem/1.2 system-ui, sans-serif;
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-shadow: 0 1px 4px rgb(0 0 0 / 0.65);
+  pointer-events: none;
+  user-select: none;
+}
+
+.moveKnob {
+  display: block;
+  width: 40%;
+  height: 40%;
+  border-radius: 50%; corner-shape: round;
+  background: rgb(255 255 255 / 0.92);
+  box-shadow: 0 2px 8px rgb(18 24 26 / 0.28);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.perfToggle {
+  appearance: none;
+  position: absolute;
+  right: max(0.85rem, env(safe-area-inset-right));
+  bottom: max(0.85rem, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%; corner-shape: round;
+  font: 600 1.05rem/1 system-ui, sans-serif;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.perfToggleOn {
+  border: 1px solid #12181a;
+  background: #ffffff;
+  color: #12181a;
+}
+
+.perfToggleOff {
+  border: 1px solid rgb(255 255 255 / 0.45);
+  background: transparent;
+  color: #f4ede0;
+}
+
+.measureHint {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  margin: 0;
+  padding:
+    max(0.75rem, env(safe-area-inset-top))
+    1.2rem
+    1.9rem;
+  pointer-events: none;
+  text-align: center;
+  text-wrap: pretty;
+  color: #f4f7f5;
+  font: 450 clamp(0.95rem, 2.1vw, 1.2rem) / 1.35 system-ui, sans-serif;
+  letter-spacing: 0.01em;
+  background: linear-gradient(
+    to bottom,
+    rgb(11 16 18 / 0.78) 0%,
+    rgb(11 16 18 / 0.28) 55%,
+    transparent 100%
+  );
+}
+
+.measureHintIcon {
+  display: block;
+  flex: 0 0 auto;
+  width: 1.05em;
+  height: 1.05em;
+  color: #3dd68c;
+}
+
+.measureHud {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+}
+
+.measureHit {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+  cursor: crosshair;
+}
+
+.measureSeg {
+  position: absolute;
+  height: 3px;
+  margin-top: -1.5px;
+  background: #3dd68c;
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+.measurePin {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border: 3px solid #3dd68c;
+  border-radius: 50%; corner-shape: round;
+  background: #182022;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+.measureLabel {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 0.28rem 0.55rem;
+  border-radius: 0.45rem;
+  background: #182022;
+  color: #f4f7f5;
+  font: 650 0.92rem/1.1 system-ui, sans-serif;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+// The first-time hint (how to move), at the top so it clears the touch controls at the bottom.
+.walkHint {
+  position: absolute;
+  z-index: 6;
+  top: 16px;
+  left: 50%;
+  max-width: calc(100% - 32px);
+  margin: 0;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgba(1, 1, 13, 0.78);
+  box-shadow: inset 0 0 0 1px rgba(201, 188, 255, 0.45);
+  color: #fff;
+  font: 500 14px/1.35 system-ui, sans-serif;
+  text-align: center;
+  transform: translateX(-50%);
+  pointer-events: none;
+  animation: walkHintIn 0.3s ease both;
+}
+@keyframes walkHintIn {
+  from { opacity: 0; transform: translate(-50%, -6px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .walkHint { animation: none; }
+}

@@ -1,0 +1,65 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# testing
+/coverage
+/playwright-report/
+/test-results/
+
+# next.js
+/.next/
+/out/
+/build
+next-env.d.ts
+*.tsbuildinfo
+
+# misc
+.DS_Store
+*.pem
+*Zone.Identifier
+npm-debug.log*
+
+# env files: only .env.example is committed
+.env*
+!.env.example
+
+# vercel
+.vercel
+
+# ---- Private data never goes in this repository ----
+# Scans and scene data (bring your own; see README "Bring your own scene")
+/scenes/
+/public/scenes/
+/public/sample/
+*.ply
+*.spz
+*.sog
+*.splat
+*.voxel.bin
+# Photos and recordings
+*.m4a
+*.mp3
+*.wav
+*.mov
+*.heic
+# Business and lead data
+*.csv
+*.tsv
+*.docx
+*.xlsx
+/business/
+/leads/
+/EMTAK/
+/meeting-notes/
+# Agent and editor configs (third-party skills, MCP config)
+/.claude/
+/.agents/
+/.cursor/
+/.codex/
+/.mcp.json
+skills-lock.json
+
+# Local-only note about what stays in the private repository (Estonian). Never committed.
+/PRIVATE-SPLIT.md

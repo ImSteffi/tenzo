@@ -1,0 +1,107 @@
+/* Tenzo overlay + hide SuperSplat chrome. Keep joystick on touch. */
+
+#viewerBranding,
+#viewerTitle,
+#timelineContainer,
+#play,
+#pause,
+#orbitCamera,
+#flyCamera,
+#fpsCamera,
+#arMode,
+#vrMode,
+#showCollision,
+#info,
+#settings,
+#walkHint,
+#settingsPanel,
+#infoPanel,
+#annotationNav,
+#tooltip,
+#enterFullscreen,
+#exitFullscreen,
+#poster {
+  display: none !important;
+}
+
+#buttonsContainer > .buttonGroup:has(#play),
+#buttonsContainer > .buttonGroup:has(#orbitCamera) {
+  display: none !important;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #12181a;
+  touch-action: none;
+  overscroll-behavior: none;
+}
+
+#application-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+#tenzo-empty,
+#tenzo-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-content: center;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 1.5rem;
+  background: #12181a;
+  color: #f4f4f2;
+  font: 500 1.05rem/1.4 system-ui, sans-serif;
+  text-align: center;
+}
+
+#tenzo-empty[hidden],
+#tenzo-gate[hidden] {
+  display: none !important;
+}
+
+body.tenzo-missing #ui,
+body.tenzo-missing #application-canvas,
+body.tenzo-missing #tenzo-gate {
+  display: none !important;
+}
+
+#tenzo-empty code {
+  font-size: 0.95em;
+}
+
+#tenzo-enter {
+  appearance: none;
+  border: 1px solid #f4f4f2;
+  border-radius: 999px;
+  background: #f4f4f2;
+  color: #12181a;
+  font: 600 1.15rem/1 system-ui, sans-serif;
+  padding: 0.85rem 1.4rem;
+  cursor: pointer;
+}
+
+#tenzo-gate p {
+  margin: 0;
+  color: #c8c8c4;
+  font-weight: 400;
+  font-size: 0.95rem;
+}
+
+@media (hover: none), (pointer: coarse) {
+  #joystickBase.hidden {
+    display: block !important;
+    left: 70px;
+    top: calc(100vh - 140px);
+  }
+}
+
+svg circle[cx="50%"][cy="50%"] {
+  display: none !important;
+}
