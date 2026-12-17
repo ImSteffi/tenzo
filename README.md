@@ -1,12 +1,8 @@
 # Tenzo
 
-Walkable 3D home tours from phone photos, in any browser.
+3D tours of homes and spaces, made from phone photos. The tour opens in a normal browser and you can walk through it, measure distances and leave notes.
 
-Tenzo (and its international twin brand Shap3D) turns a room or a whole home into a Gaussian splat scene that visitors walk through like a video game: first-person movement, collision with walls and furniture, true-scale measuring, notes pinned in 3D. No app, no headset, no 360 panorama jumps.
-
-This repository is the public website and tour viewer. It is a clean snapshot of a private repository (built July to December 2026, about 1000 commits); client data, scans and business documents stay private.
-
-**Live site:** [tenzo.ee](https://tenzo.ee) and [shap3d.io](https://shap3d.io) (same code, brand chosen by domain).
+This repository is the public website and tour viewer. Client data, scans and the photo-to-3D service stay private. The same site runs under two names: [tenzo.ee](https://tenzo.ee) and [shap3d.io](https://shap3d.io).
 
 ## What is in here
 
@@ -100,17 +96,9 @@ All configuration is environment variables; see `.env.example`. Nothing is requi
 | `SUPERSPLAT_IDS`, `SUPERSPLAT_SPAWN_ID` | Optional superspl.at proxy allow-list |
 | `DEFAULT_DEMO_SCENE_URL` | Optional hosted LOD scene for the older demo component |
 
-## How it was built with agents
+## Leak guard
 
-The site was built by one person directing AI coding agents rather than typing most of the code by hand. Around 1000 commits went into the private repository: most by Cursor background agents in the first months, later by Claude Code sessions.
-
-The working pattern:
-
-- **Short plain-language briefs, one change at a time.** Each brief said what the visitor should see or feel ("one scroll is one section, never skipped"), not how to code it.
-- **Parallel agents on separate branches** for independent parts (viewer controls, copy, pages), merged after review.
-- **Review on real devices.** Every change was checked by eye on a phone and a desktop, and agents were sent back with what was wrong.
-- **Tests and CI as the safety net.** Unit tests (Vitest) for routing, brand and language logic; Playwright browser tests that screenshot every page; GitHub Actions runs lint, types, tests, build and browser tests on every push.
-- **A leak guard** (`.gitleaks.toml` and `.github/workflows/gitleaks.yml`) blocks secrets, email addresses, phone numbers and IBANs from ever entering this public repository.
+`.gitleaks.toml` and `.github/workflows/gitleaks.yml` block secrets, email addresses, phone numbers and IBANs from entering this repository.
 
 ## Licence
 
