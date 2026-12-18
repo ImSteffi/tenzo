@@ -1,0 +1,57 @@
+// References (real pictures from the internet, see data/refs/sources.json), ideas, the fixed lists of colours and materials, the prompt, and the local mix.
+export const COLOURS={lime:['#b0fc38','vivid yellow-green lime'],forest:['#1d4a24','deep forest green'],night:['#0d1508','near-black, extremely dark green, almost no light'],mint:['#a8e6c4','soft mint green'],sage:['#8fa886','muted sage green'],
+  white:['#ffffff','pure white'],cream:['#f3ead3','warm cream'],sand:['#dcc7a0','pale sand'],grey:['#b9bdb8','light neutral grey'],charcoal:['#2b2e2c','dark charcoal grey'],black:['#0b0b0c','black'],
+  silver:['#d9dde0','bright silver'],gold:['#e2b23c','warm gold'],copper:['#c8744a','copper'],
+  red:['#e2352a','clean bright red'],coral:['#ff7a66','soft coral'],orange:['#ff8a1f','bright orange'],terracotta:['#c05f34','terracotta'],yellow:['#ffd02e','sunny yellow'],
+  pink:['#f7a8c9','candy pink'],lavender:['#b9b0f0','soft lavender'],violet:['#6a3fd1','violet'],cobalt:['#2350dc','cobalt blue'],sky:['#9fd3f5','pale sky blue'],teal:['#1f9c94','teal']};
+export const MATERIALS={matte:'perfectly smooth, soft, matte material like fine modelling clay, even colour, no shine',satin:'perfectly smooth satin plastic with soft wide highlights',gloss:'perfectly smooth high-gloss lacquer with clean crisp highlights',
+  glass:'solid clear tinted glass, polished and flawless, light passing through',frosted:'solid frosted tinted glass, smooth and softly translucent',metal:'smooth polished metal with clean simple reflections',balloon:'perfectly smooth glossy vinyl, full and rounded like a tightly filled balloon, seamless'};
+const ref=(id,name,wide,style,s)=>({id,name,wide,style,recipe:{face:'block',weight:1,width:1,depth:1,gap:'normal',material:'matte',colour:'lime',colour2:'lime',back:'cream',note:'',...s}});
+export const REFS=[
+ref('clay-cow','Clay cow',0,'A friendly plasticine cow. Soft rounded chunky volumes, matte clay, violet with a warm yellow accent, smooth blue-grey backdrop, gentle light from above.',{face:'round',weight:1.15,depth:1.2,colour:'violet',colour2:'yellow',back:'grey',note:'friendly, plump proportions'}),
+ref('soft-script','Soft lettering',1,'Plump 3D lettering in one colour family. Satin, shallow extrusion, lavender on a paler lavender, very light and airy.',{face:'round',width:1.05,depth:.8,gap:'tight',material:'satin',colour:'lavender',colour2:'lavender',back:'white',note:'tone on tone, light and airy'}),
+ref('air-cushions','Air cushions',0,'Three inflated vinyl pillows, lime, olive and charcoal. Puffy corners, soft gloss, yellow-green studio, one clear shadow.',{face:'round',weight:1.2,depth:1.3,material:'balloon',colour:'lime',colour2:'charcoal',back:'yellow',note:'puffed up like an air cushion'}),
+ref('clay-face','Orange face',0,'A simple upright orange clay block with two round white eyes. One bold shape, one strong colour, pale pink-white backdrop.',{face:'block',weight:1.15,width:.85,colour:'orange',colour2:'white',back:'white',note:'one bold upright shape'}),
+ref('foil-numbers','Foil numbers',0,'Big gold foil balloon numbers held against a clear blue sky. Fat tubes, mirror shine, playful.',{face:'round',weight:1.2,depth:1.3,gap:'tight',material:'balloon',colour:'gold',colour2:'gold',back:'sky',note:'fat balloon tubes, party mood'}),
+ref('toy-monster','Toy monster',0,'A smooth vinyl toy figure. Egg-like body, satin plastic, teal and white with a small red accent, teal backdrop.',{face:'round',weight:1.1,depth:1.2,material:'satin',colour:'teal',colour2:'white',back:'teal',note:'smooth vinyl toy'}),
+ref('gold-letters','Gold letters',1,'Cut-out sans letters with a mirror gold front and dark sides on white. Flat, precise, spaced apart, elegant.',{face:'sharp',weight:.9,depth:.8,gap:'airy',material:'metal',colour:'gold',colour2:'gold',back:'white',note:'precise cut letters, elegant'}),
+ref('blue-glass','Blue glass',0,'One looping band of blue glass, smooth and transparent, with light moving through it, on a near-white background.',{face:'round',weight:.85,material:'glass',colour:'cobalt',colour2:'sky',back:'white',note:'light passes through'}),
+ref('peach-solids','Peach solids',0,'Plain geometric solids, ball, cube, cone, ring, all in one peach-yellow tone on a pink floor. Matte, calm, warm light.',{face:'block',depth:1.2,colour:'yellow',colour2:'yellow',back:'pink',note:'pure geometric solids, warm light'}),
+ref('chrome-balloons','Chrome balloons',0,'Silver foil balloon letters reflecting blue sky and warm ground. Tall, fat, very shiny, on a sand wall with strong shadows.',{face:'round',weight:1.1,width:.9,depth:1.2,material:'metal',colour:'silver',colour2:'silver',back:'sand',note:'mirror chrome, inflated'}),
+ref('clay-rainbow','Clay rainbow',0,'Thick hand-rolled plasticine arcs laid side by side in clear pastel colours on white. Even tubes, simple and cheerful.',{face:'round',weight:.85,colour:'coral',colour2:'mint',back:'white',note:'even rolled tubes'}),
+ref('white-letter','White letter',0,'A large white letter standing just off a white wall. No colour at all, only a soft shadow. Calm and architectural.',{face:'sharp',depth:.6,colour:'white',colour2:'white',back:'grey',note:'white on white, only a soft shadow'}),
+ref('stacked-discs','Floating discs',0,'Thin smooth discs floating above each other, pale mint to peach, very soft light, no hard edges.',{face:'block',weight:.9,depth:.5,material:'satin',colour:'mint',colour2:'coral',back:'mint',note:'thin, light, floating'}),
+ref('clay-figure','Little figure',0,'A small toy figure in clear blocks of colour, orange-red, green and violet, on a clean white studio sweep with lots of empty space.',{face:'block',material:'satin',colour:'red',colour2:'forest',back:'white',note:'clear colour blocks, lots of empty space'}),
+ref('clear-glass','Clear glass',0,'Two clear glass lenses on black with thin rainbow edges. Dark, precise, light only on the rims.',{face:'block',material:'glass',colour:'silver',colour2:'silver',back:'black',note:'dark, light only on the rims'}),
+ref('tiny-cabin','Tiny cabin',0,'A neat small 3D cabin on orange. Crisp toy-like edges, dark roof, warm evening light, a home as a small object.',{face:'sharp',weight:1.1,depth:1.3,colour:'charcoal',colour2:'red',back:'orange',note:'neat like a small model house'}),
+ref('wall-face','Wall face',0,'A playful face made of a glossy teal ring and golden ears on a white wall. Pearl gloss, thick ring shapes.',{face:'round',material:'gloss',colour:'teal',colour2:'gold',back:'white',note:'thick glossy rings'}),
+ref('toy-blocks','Toy blocks',0,'A dense set of toy blocks in orange, blue, red and black. Crisp edges, satin paint, strong contrast.',{face:'block',weight:1.15,depth:1.3,gap:'tight',material:'satin',colour:'cobalt',colour2:'orange',back:'black',note:'solid toy blocks'}),
+ref('carved-ball','Waved ball',0,'A ball with deep smooth waves, matte, pink light from one side and blue from the other, on a soft pink-blue backdrop.',{face:'round',colour:'coral',colour2:'sky',back:'lavender',note:'soft coloured light from two sides'}),
+ref('yellow-balloon','Yellow balloon',0,'One yellow balloon on a white table against navy blue. Two colours only, hard shadow, very graphic.',{face:'round',weight:1.2,depth:1.3,material:'balloon',colour:'yellow',colour2:'yellow',back:'cobalt',note:'two colours only, graphic'})
+];
+// Ideas change one thing only.
+const colour=(id,name,c)=>({id:'idea-'+id,name,css:COLOURS[c][0],part:{colour:c,colour2:c}}),idea=(id,name,part)=>({id:'idea-'+id,name,part});
+export const IDEAS=[colour('lime','Tenzo lime','lime'),idea('round','Rounder',{face:'round'}),idea('dark','On dark green',{back:'night'}),colour('cream','Cream','cream'),idea('glass','Glass',{material:'glass'}),idea('thin','Thinner',{face:'line',weight:1}),colour('cobalt','Cobalt','cobalt'),
+  idea('bold','Bolder',{weight:1.2,depth:1.25}),colour('red','Red','red'),idea('white','On white',{back:'white'}),idea('sharp','Sharper edges',{face:'sharp'}),idea('wide','Wider letters',{width:1.25}),colour('forest','Forest green','forest'),idea('air','More space',{gap:'airy'}),idea('gloss','Glossy',{material:'gloss'}),colour('pink','Candy pink','pink'),idea('metal','Metal',{material:'metal'}),idea('flat','Flatter',{depth:.55})];
+
+const MARK='an abstract emblem made of exactly two pieces side by side: the LEFT piece is one completely solid filled block with a plain closed front, the RIGHT piece is an open empty frame with one large hole through it',TYPE='the word "TENZO" in five three-dimensional capital letters, T E N Z O';
+const FACE={round:'fat rounded tube-like forms',block:'bold geometric forms with softly rounded edges',sharp:'precise geometric forms with crisp edges',line:'thin even line forms'};
+export function promptOf(r){
+  const c=COLOURS[r.colour][1],d=COLOURS[r.colour2][1],two=r.colour!==r.colour2;
+  const object={symbol:`${MARK}. ${two?`Left piece ${c}, right piece ${d}`:`Both pieces ${c}`}`,word:`${TYPE}, standing in one row. ${two?`The first four letters T, E, N and Z are all the same ${c}; only the last letter, the round O, is ${d}`:`All letters ${c}`}`,
+    beside:`a logo in one row: first ${MARK}, then to the right of it ${TYPE}. The emblem is ${c}, the letters are ${d}`,stacked:`a logo: at the top ${MARK}, and below it ${TYPE}. The emblem is ${c}, the letters are ${d}`}[r.kind];
+  return `Very clean minimal 3D render of ${object}. Shape: ${FACE[r.face]}. Material: ${MATERIALS[r.material]}. Background: plain empty seamless ${COLOURS[r.back][1]} studio backdrop.${r.note?` Mood: ${r.note}.`:''} Soft studio light, one soft shadow, flawless smooth surfaces, simple crisp silhouette, centred, nothing else in the picture, ${r.kind==='symbol'?'no text':'no other text than TENZO'}.`}
+// Works without the chat AI: shape from one pick, colours from another, backdrop and material from the picks in turn.
+const light=c=>{const n=parseInt(COLOURS[c][0].slice(1),16);return((n>>16)*.3+(n>>8&255)*.59+(n&255)*.11)/255};
+const rgb=c=>{const n=parseInt(COLOURS[c][0].slice(1),16);return[n>>16,n>>8&255,n&255]},far=(a,b)=>{const p=rgb(a),q=rgb(b);return Math.hypot(...p.map((v,k)=>v-q[k]))/255};
+// A logo that would vanish into its background gets another one.
+export const readable=r=>{if(Math.min(far(r.back,r.colour),far(r.back,r.colour2))<.2&&!(r.back==='white'||r.back==='grey'))r.back=light(r.colour)+light(r.colour2)>1?'night':'cream';return r};
+export function mix(picks,ideas,kinds,count,used,rnd=Math.random){
+  const one=a=>a[Math.floor(rnd()*a.length)],P=picks.length?picks:[one(REFS),one(REFS)],out=[],K=kinds.length?kinds:[...new Set(picks.map(p=>p.recipe.kind).filter(Boolean))],order=K.length?K:['word','beside','symbol','stacked'];
+  for(let i=0;i<count;i++){let r,key,n=0;
+    do{const a=P[(i+used.length)%P.length],b=one(P),c=one(P),m=one(P),w=one([.85,1,1.15]);
+      r={...a.recipe,kind:order[i%order.length],weight:Math.min(1.2,a.recipe.weight*w),gap:one(['tight','normal',a.recipe.gap]),material:m.recipe.material,colour:b.recipe.colour,colour2:b.recipe.colour2,back:c.recipe.back};
+      for(const d of ideas.length>2?[ideas[i%ideas.length],ideas[(i+1)%ideas.length]]:ideas)Object.assign(r,d.part);
+      r.name=[...new Set([a.name,b.name])].join(' + ').slice(0,40);key=[r.kind,r.face,r.material,r.colour,r.colour2,r.back,r.gap,w].join('|')}while(used.includes(key)&&n++<60);
+    used.push(key);out.push(readable(r))}
+  return out}
